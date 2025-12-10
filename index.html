@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الإلكتروني - كامل</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🛒 متجري</div>
+        <h1>𝐸𝑙 𝐷𝑎𝑟𝑠ℎ</h1>
+        <div class="cart-box" onclick="toggleCart()">
+            <span>السلة</span>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="filters-container">
+        <input type="text" id="search-bar" placeholder="🔍 ابحث عن منتج..." onkeyup="filterProducts()">
+
+        <div class="category-buttons">
+            <button class="cat-btn active" onclick="filterByCategory('all')">الكل</button>
+            <button class="cat-btn" onclick="filterByCategory('electronics')">إلكترونيات</button>
+            <button class="cat-btn" onclick="filterByCategory('fashion')">موضة</button>
+        </div>
+    </div>
+
+    <section class="container">
+        <h1>أحدث المنتجات</h1>
+        <div id="products-grid" class="products-grid">
+        </div>
+    </section>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h2>مشترياتك</h2>
+        <ul id="cart-items">
+        </ul>
+        <div class="cart-total">
+            <h3>الإجمالي: <span id="total-price">0</span> دولار</h3>
+            <button class="checkout-btn" onclick="checkout()">إتمام الشراء</button>
+        </div>
+        <button class="close-cart" onclick="toggleCart()">إغلاق</button>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckoutModal()">&times;</span>
+            <h2>🛍 إتمام عملية الشراء</h2>
+
+            <div class="checkout-details">
+                <h3>ملخص الطلب:</h3>
+                <ul id="modal-cart-summary">
+                </ul>
+                <div class="summary-total">
+                    الإجمالي النهائي: <span id="final-total">0</span> دولار
+                </div>
+            </div>
+
+            <form id="checkout-form">
+                <h3>بيانات الشحن والدفع</h3>
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">عنوان الشحن:</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment">طريقة الدفع:</label>
+                    <select id="payment" required>
+                        <option value="">اختر طريقة</option>
+                        <option value="card">بطاقة ائتمانية</option>
+                        <option value="cash">الدفع عند الاستلام</option>
+                    </select>
+                </div>
+                <button type="submit" class="final-checkout-btn">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
